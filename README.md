@@ -19,9 +19,23 @@ A modern, full-featured **Spring Boot + Thymeleaf** web application for seamless
 
 ## 📸 Screenshots
 
-| Login Page | Product List | Add Product | Edit Product | Access Denied |
-|:----------:|:------------:|:-----------:|:------------:|:-------------:|
-| ![Login](screenshots/login.png) | ![Product List](screenshots/list.png) | ![Add Product](screenshots/add.png) | ![Edit Product](screenshots/edit.png) | ![Not Authorized](screenshots/access_denied.png) |
+**Login Page**  
+![Login](screenshots/login.png)
+
+**Product List**  
+![Product List](screenshots/list.png)
+
+**Add Product**  
+![Add Product](screenshots/add.png)
+
+**Edit Product**  
+![Edit Product](screenshots/edit.png)
+
+**Search Product**  
+![Search Product](screenshots/search.png)
+
+**Access Denied**  
+![Not Authorized](screenshots/access_denied.png)
 
 ---
 
