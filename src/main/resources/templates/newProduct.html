@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout1}">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.5/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}">
+    <style>
+        .card-glass {
+            background: rgba(255,255,255,0.92);
+            border-radius: 1.2rem;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.10);
+            border: 1px solid rgba(255,255,255,0.18);
+            padding: 2.5rem 2.5rem 2rem 2.5rem;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #4f8cff;
+            letter-spacing: 0.5px;
+        }
+        .form-control:focus {
+            border-color: #4f8cff;
+            box-shadow: 0 0 0 0.2rem rgba(79,140,255,0.10);
+        }
+        .btn-gradient {
+            background: linear-gradient(90deg, #4f8cff 0%, #6fd6ff 100%);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #6fd6ff 0%, #4f8cff 100%);
+            color: #fff;
+        }
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4f8cff;
+            font-size: 1.2rem;
+        }
+        .input-group .form-control {
+            padding-left: 2.5rem;
+        }
+        .form-section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4f8cff;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;" layout:fragment="content1">
+    <form th:action="@{/admin/saveProduct}" method="post" class="card card-glass shadow-lg mx-auto w-100" style="max-width: 480px;">
+        <div class="text-center mb-4">
+            <i class="bi bi-plus-circle" style="font-size:2.2rem; color:#4f8cff;"></i>
+            <div class="form-section-title">Add New Product</div>
+            <div style="color:#6c757d; font-size:1.08rem;">Fill in the details below to create a new product.</div>
+        </div>
+        <div class="mb-3 position-relative">
+            <label for="name" class="form-label">Name</label>
+            <div class="input-group">
+                <span class="input-icon"><i class="bi bi-box"></i></span>
+                <input type="text" class="form-control" id="name" name="name" th:value="${product.name}" placeholder="Enter product name" required autofocus>
+            </div>
+            <small class="text-danger" th:errors="${product.name}"></small>
+        </div>
+        <div class="mb-3 position-relative">
+            <label for="price" class="form-label">Price (MAD)</label>
+            <div class="input-group">
+                <span class="input-icon"><i class="bi bi-currency-dollar"></i></span>
+                <input type="number" class="form-control" id="price" name="price" th:value="${product.price}" placeholder="Enter price" min="0" step="0.01" required>
+            </div>
+            <small class="text-danger" th:errors="${product.price}"></small>
+        </div>
+        <div class="mb-4 position-relative">
+            <label for="quantity" class="form-label">Quantity</label>
+            <div class="input-group">
+                <span class="input-icon"><i class="bi bi-stack"></i></span>
+                <input type="number" class="form-control" id="quantity" name="quantity" th:value="${product.quantity}" placeholder="Enter quantity" min="0" step="1" required>
+            </div>
+            <small class="text-danger" th:errors="${product.quantity}"></small>
+        </div>
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-gradient btn-lg">
+                <i class="bi bi-check-circle"></i> Save Product
+            </button>
+            <a th:href="@{/user/index}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
